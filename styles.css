@@ -24,6 +24,10 @@ body {
   line-height: 1.45;
 }
 
+body.calendar-page {
+  background-color: var(--muted-paper);
+}
+
 a {
   color: inherit;
 }
@@ -569,34 +573,60 @@ a {
 }
 
 .calendar-category {
-  margin-top: 2.5rem;
+  margin-top: 3rem;
 }
 
 .calendar-category h2 {
-  margin: 0 0 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 1.2rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid #d5d5d5;
   font-size: clamp(1.5rem, 3vw, 2rem);
   font-weight: 900;
   text-transform: uppercase;
 }
 
+.calendar-category h2::after {
+  height: 3px;
+  flex: 1;
+  background: linear-gradient(90deg, var(--red), transparent);
+  content: "";
+}
+
 .calendar-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
 }
 
 .calendar-event {
-  padding: 1.25rem;
-  border-top: 3px solid var(--red);
-  background: var(--muted-paper);
+  padding: 1.35rem;
+  border: 1px solid #e2e2e2;
+  border-top: 4px solid var(--red);
+  background: linear-gradient(145deg, #fff, #f3f3f3);
+  box-shadow: 0 0.5rem 1.5rem rgba(16, 16, 16, 0.07);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.calendar-event:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0.8rem 1.8rem rgba(16, 16, 16, 0.12);
 }
 
 .calendar-event .eyebrow {
-  margin-bottom: 0.4rem;
+  display: inline-block;
+  margin-bottom: 0.65rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(239, 38, 60, 0.1);
+  font-size: 0.62rem;
 }
 
 .calendar-event h3 {
-  margin: 0 0 0.7rem;
+  min-height: 2.4em;
+  margin: 0;
   font-size: 1.15rem;
   font-weight: 900;
   line-height: 1.1;
@@ -604,9 +634,18 @@ a {
 }
 
 .calendar-event p:not(.eyebrow) {
-  margin: 0.35rem 0 0;
+  margin: 0.55rem 0 0;
   color: #454545;
   font-size: 0.9rem;
+}
+
+.calendar-event p.calendar-event-date {
+  margin-top: 0.9rem;
+  padding: 0.6rem 0.7rem;
+  color: var(--ink);
+  background: var(--yellow);
+  font-size: 0.82rem;
+  font-weight: 700;
 }
 
 .event-card {
@@ -731,6 +770,10 @@ a {
 
   .upcoming {
     grid-template-columns: 0.8fr 1.2fr;
+  }
+
+  .calendar-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .event-photo {
