@@ -436,6 +436,54 @@ a {
   text-transform: uppercase;
 }
 
+.about-banner {
+  display: grid;
+  min-height: 31rem;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.about-banner-photo {
+  min-height: 31rem;
+  overflow: hidden;
+}
+
+.about-banner-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-banner-copy {
+  align-self: center;
+  padding: clamp(1.5rem, 4vw, 4rem);
+}
+
+.about-banner-copy .eyebrow {
+  color: var(--yellow);
+}
+
+.about-banner-copy h1 {
+  max-width: 10ch;
+  margin: 0 0 1.2rem;
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-weight: 900;
+  line-height: 0.98;
+  text-transform: uppercase;
+}
+
+.about-banner-copy > p:not(.eyebrow) {
+  max-width: 38rem;
+  margin: 0.8rem 0 0;
+  color: #ddd;
+}
+
+.about-banner-copy .page-actions {
+  margin-top: 1.5rem;
+}
+
 .page-content {
   width: min(1120px, calc(100% - 3rem));
   margin: 0 auto;
@@ -518,6 +566,47 @@ a {
   aspect-ratio: 4 / 3;
   object-fit: cover;
   background: var(--muted-paper);
+}
+
+.calendar-category {
+  margin-top: 2.5rem;
+}
+
+.calendar-category h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.calendar-event {
+  padding: 1.25rem;
+  border-top: 3px solid var(--red);
+  background: var(--muted-paper);
+}
+
+.calendar-event .eyebrow {
+  margin-bottom: 0.4rem;
+}
+
+.calendar-event h3 {
+  margin: 0 0 0.7rem;
+  font-size: 1.15rem;
+  font-weight: 900;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.calendar-event p:not(.eyebrow) {
+  margin: 0.35rem 0 0;
+  color: #454545;
+  font-size: 0.9rem;
 }
 
 .event-card {
@@ -645,7 +734,9 @@ a {
   }
 
   .event-photo {
-    display: none;
+    display: block;
+    min-height: 11rem;
+    grid-column: 1 / -1;
   }
 }
 
@@ -808,7 +899,21 @@ a {
     padding-left: 1.25rem;
   }
 
+  .about-banner {
+    grid-template-columns: 1fr;
+  }
+
+  .about-banner-photo {
+    min-height: 16rem;
+    height: 16rem;
+  }
+
+  .about-banner-copy {
+    padding: 2rem 1.25rem;
+  }
+
   .page-grid,
+  .calendar-grid,
   .event-card {
     grid-template-columns: 1fr;
   }
