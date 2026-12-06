@@ -155,7 +155,7 @@ if (registrationForm instanceof HTMLFormElement && registrationPhotoInputs.lengt
   };
 
   const updateValidationMessage = (field) => {
-    const error = field.parentElement?.querySelector("[data-validation-error]");
+    const error = field.closest(".registration-field")?.querySelector("[data-validation-error]");
     if (!error) return field.validity.valid;
 
     const message = getValidationMessage(field);
@@ -212,7 +212,7 @@ if (registrationForm instanceof HTMLFormElement && registrationPhotoInputs.lengt
     const message = [
       `Meno a priezvisko: ${formData.get("name")}`,
       `E-mail: ${formData.get("email")}`,
-      `Telefón: ${formData.get("phone")}`,
+      `Telefón: +421 ${formData.get("phone")}`,
       `Akcia: ${formData.get("event")}`,
       `Informácie o vozidle: ${formData.get("vehicle")}`,
       `Fotografie auta (prilož ich k správe): ${photoNames.join(", ")}`,

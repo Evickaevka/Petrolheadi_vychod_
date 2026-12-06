@@ -2176,6 +2176,49 @@ body.subpage {
   background: #f3f4f2;
 }
 
+.phone-input-wrap {
+  display: flex;
+  min-height: 2.8rem;
+  overflow: hidden;
+  border: 1px solid #4e555d;
+  border-radius: 0.2rem;
+  background: #f3f4f2;
+}
+
+.phone-input-wrap:focus-within {
+  outline: 2px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.phone-prefix {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 0 0.8rem;
+  border-right: 1px solid #d0d2d3;
+  color: #333940;
+  background: #e5e7e4;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+.phone-input-wrap input {
+  width: 0;
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.phone-input-wrap input:focus-visible {
+  outline: 0;
+}
+
+.phone-input-wrap input[aria-invalid="true"] {
+  box-shadow: inset 0 -2px var(--red);
+}
+
 .registration-field input:focus-visible,
 .registration-field select:focus-visible,
 .registration-field textarea:focus-visible {

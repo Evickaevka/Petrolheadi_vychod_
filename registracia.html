@@ -43,7 +43,10 @@
             </label>
             <label class="registration-field">
               <span>Telefónne číslo <b aria-hidden="true">*</b></span>
-              <input data-validate data-phone-number name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="9 číslic" pattern="[0-9]{9}" minlength="9" maxlength="9" aria-describedby="phone-error" required>
+              <span class="phone-input-wrap">
+                <span class="phone-prefix" aria-hidden="true">+421</span>
+                <input data-validate data-phone-number name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="9 číslic" pattern="[0-9]{9}" minlength="9" maxlength="9" aria-describedby="phone-error" required>
+              </span>
               <small class="registration-error" id="phone-error" data-validation-error aria-live="polite"></small>
             </label>
             <label class="registration-field">
