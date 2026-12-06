@@ -1163,9 +1163,9 @@ body.subpage .page-intro {
 .registration-dialog {
   width: min(32rem, calc(100% - 2rem));
   padding: clamp(1.5rem, 5vw, 2.5rem);
-  border: 1px solid #777;
+  border: 1px solid #45bd73;
   color: var(--paper);
-  background: #303030;
+  background: #173b2a;
 }
 
 .registration-dialog::backdrop {
@@ -1178,14 +1178,26 @@ body.subpage .page-intro {
   text-transform: uppercase;
 }
 
+.registration-dialog .eyebrow {
+  color: #8de5a8;
+}
+
 .registration-dialog > p:not(.eyebrow) {
   margin: 0 0 1.4rem;
-  color: #ddd;
+  color: #d7eee0;
 }
 
 .registration-dialog .button {
   border: 0;
+  color: #fff;
+  background: #278c50;
   cursor: pointer;
+}
+
+.registration-dialog .button:hover,
+.registration-dialog .button:focus-visible {
+  color: #fff;
+  background: #1f7441;
 }
 
 .charity-section {
@@ -2248,9 +2260,59 @@ body.subpage {
 }
 
 .charity-story a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
   color: var(--yellow);
   font-weight: 700;
   text-underline-offset: 0.2em;
+}
+
+.charity-inline-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  vertical-align: middle;
+}
+
+.charity-inline-icon .icon-fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+.charity-feature-copy > .eyebrow,
+.charity-event-card > .eyebrow,
+.charity-history-copy > .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.charity-event-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.charity-event-meta .charity-inline-icon {
+  color: var(--yellow);
+}
+
+.charity-total {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.charity-total .charity-inline-icon {
+  width: 1.45rem;
+  height: 1.45rem;
+  color: var(--yellow);
 }
 
 .charity-event-card:hover {
