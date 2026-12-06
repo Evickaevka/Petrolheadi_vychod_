@@ -115,6 +115,14 @@ const registrationPhotoStatus = document.querySelector("[data-registration-photo
 const registrationConfirmation = document.querySelector("[data-registration-confirmation]");
 const phoneNumberInput = document.querySelector("[data-phone-number]");
 const registrationFields = registrationForm?.querySelectorAll("[data-validate]") ?? [];
+const registrationEventSelect = registrationForm?.querySelector('select[name="event"]');
+
+if (registrationEventSelect instanceof HTMLSelectElement) {
+  const eventId = new URLSearchParams(window.location.search).get("event");
+  const matchingOption = Array.from(registrationEventSelect.options)
+    .find((option) => option.dataset.eventId === eventId);
+  if (matchingOption) registrationEventSelect.value = matchingOption.value;
+}
 
 if (phoneNumberInput instanceof HTMLInputElement) {
   phoneNumberInput.addEventListener("input", () => {

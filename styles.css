@@ -624,17 +624,89 @@ body.subpage .page-intro {
   margin-top: 1.5rem;
 }
 
-.contact-list {
-  display: grid;
-  gap: 0.8rem;
-  padding: 0;
-  list-style: none;
+.contact-overview-intro {
+  margin: 0 0 1.5rem;
+  color: #d0d0d0;
+  font-size: 1.05rem;
 }
 
-.contact-list a {
-  font-weight: 700;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2rem;
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+
+.contact-card {
+  display: flex;
+  min-height: 15rem;
+  flex-direction: column;
+  padding: 1.4rem;
+  border: 1px solid #3c3c3c;
+  border-top: 3px solid var(--red);
+  color: var(--paper);
+  background: linear-gradient(145deg, #292929, #171717);
+  text-decoration: none;
+  transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--red);
+}
+
+.contact-card:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 4px;
+}
+
+.contact-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.4rem;
+}
+
+.contact-card-index {
+  color: #929292;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.contact-card-icon {
+  display: grid;
+  width: 2.5rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #4a4a4a;
+  border-radius: 50%;
+  color: var(--red);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.contact-card-label {
+  margin-bottom: 0.25rem;
+  color: #bdbdbd;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.contact-card-value {
+  overflow-wrap: anywhere;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+}
+
+.contact-card-action {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 1.3rem;
+  color: var(--red);
+  font-size: 0.85rem;
+  font-weight: 800;
 }
 
 .gallery-filters {
@@ -844,6 +916,10 @@ body.subpage .page-intro {
   margin: 0.55rem 0 0;
   color: #454545;
   font-size: 0.9rem;
+}
+
+.calendar-event .button {
+  margin-top: 1rem;
 }
 
 .calendar-event p.calendar-event-date {

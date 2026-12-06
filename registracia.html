@@ -26,7 +26,7 @@
       <p class="eyebrow">PRIDAJ SA K STRETNUTIU</p><h1 id="page-title">Registrácia</h1>
     </section>
     <section class="page-content registration-page">
-      <p class="page-intro">Vyplň údaje o sebe a svojom aute a vyber zraz, na ktorý sa chceš prihlásiť. Polia označené hviezdičkou sú povinné.</p>
+      <p class="page-intro">Vyplň údaje o sebe a svojom aute a vyber akciu, na ktorú sa chceš prihlásiť. Polia označené hviezdičkou sú povinné.</p>
       <form class="registration-form" id="car-registration-form" novalidate>
         <fieldset class="registration-fieldset">
           <legend><span>1</span> Osobné údaje</legend>
@@ -51,20 +51,20 @@
               <select data-validate name="event" aria-describedby="event-error" required>
                 <option value="">Vyber akciu</option>
                 <optgroup label="Zrazy">
-                  <option>Jarný zraz Petrolheadi — 17. 4. 2027</option>
-                  <option>Domaša Car Meet — 22. 5. 2027</option>
-                  <option>Letný zraz Východ — 10. 7. 2027</option>
-                  <option>Jesenný zraz Petrolheadi — 18. 9. 2027</option>
+                  <option data-event-id="jarny-zraz-petrolheadi">Jarný zraz Petrolheadi — 17. 4. 2027</option>
+                  <option data-event-id="domasa-car-meet">Domaša Car Meet — 22. 5. 2027</option>
+                  <option data-event-id="letny-zraz-vychod">Letný zraz Východ — 10. 7. 2027</option>
+                  <option data-event-id="jesenny-zraz-petrolheadi">Jesenný zraz Petrolheadi — 18. 9. 2027</option>
                 </optgroup>
                 <optgroup label="Charita">
-                  <option>Kilometre pre labky — 24. 4. 2027</option>
-                  <option>Charitatívny deň na Domaši — 5. 6. 2027</option>
-                  <option>Zraz pre dobrú vec — 14. 8. 2027</option>
+                  <option data-event-id="kilometre-pre-labky">Kilometre pre labky — 24. 4. 2027</option>
+                  <option data-event-id="charitativny-den-na-domasi">Charitatívny deň na Domaši — 5. 6. 2027</option>
+                  <option data-event-id="zraz-pre-dobru-vec">Zraz pre dobrú vec — 14. 8. 2027</option>
                 </optgroup>
                 <optgroup label="Jazdy">
-                  <option>Otváracia jazda sezóny — 10. 4. 2027</option>
-                  <option>Večerná jazda na Domašu — 17. 7. 2027</option>
-                  <option>Jesenná panoramatická jazda — 9. 10. 2027</option>
+                  <option data-event-id="otvaracia-jazda-sezony">Otváracia jazda sezóny — 10. 4. 2027</option>
+                  <option data-event-id="vecerna-jazda-na-domasa">Večerná jazda na Domašu — 17. 7. 2027</option>
+                  <option data-event-id="jesenna-panoramaticka-jazda">Jesenná panoramatická jazda — 9. 10. 2027</option>
                 </optgroup>
               </select>
               <small class="registration-error" id="event-error" data-validation-error aria-live="polite"></small>
