@@ -543,6 +543,80 @@ body.subpage .page-intro {
   color: #454545;
 }
 
+.merch-intro {
+  max-width: 46rem;
+  margin-bottom: 2rem;
+}
+
+.merch-intro .eyebrow {
+  margin-bottom: 0.55rem;
+}
+
+.merch-intro h2,
+.merch-order h2 {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.merch-intro > p:last-child,
+.merch-order p:not(.eyebrow) {
+  margin: 0;
+  color: #d0d0d0;
+}
+
+.merch-card {
+  box-shadow: 0 0.7rem 1.8rem rgba(0, 0, 0, 0.2);
+}
+
+.merch-card img {
+  aspect-ratio: 4 / 3;
+  transition: transform 220ms ease;
+}
+
+.merch-card:hover img {
+  transform: scale(1.025);
+}
+
+.merch-card .content-card-copy {
+  min-height: 9.5rem;
+}
+
+.merch-card .eyebrow {
+  margin-bottom: 0.55rem;
+}
+
+.merch-card p:last-child {
+  margin-top: 0.5rem;
+}
+
+.merch-order {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  color: var(--paper);
+  background: #303030;
+  box-shadow: 0 0.7rem 1.8rem rgba(0, 0, 0, 0.2);
+}
+
+.merch-order .eyebrow {
+  margin-bottom: 0.55rem;
+  color: var(--yellow);
+}
+
+.merch-order h2 {
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+}
+
+.merch-order .button {
+  flex: 0 0 auto;
+}
+
 .page-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1108,6 +1182,11 @@ body.subpage .page-intro {
   .charity-feature-photo {
     min-height: 14rem;
     height: 14rem;
+  }
+
+  .merch-order {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .gallery-grid {
