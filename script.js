@@ -110,29 +110,96 @@ if (galleryLightbox instanceof HTMLDialogElement && lightboxImage instanceof HTM
 }
 
 const registrationForm = document.querySelector("#car-registration-form");
-const registrationPhotoInput = document.querySelector("[data-registration-photos]");
+const registrationPhotoInputs = document.querySelectorAll("[data-registration-photo]");
 const registrationPhotoStatus = document.querySelector("[data-registration-photo-status]");
+const phoneNumberInput = document.querySelector("[data-phone-number]");
+const registrationFields = registrationForm?.querySelectorAll("[data-validate]") ?? [];
 
-if (registrationForm instanceof HTMLFormElement && registrationPhotoInput instanceof HTMLInputElement && registrationPhotoStatus) {
+if (phoneNumberInput instanceof HTMLInputElement) {
+  phoneNumberInput.addEventListener("input", () => {
+    phoneNumberInput.value = phoneNumberInput.value.replace(/\D/g, "").slice(0, 9);
+  });
+}
+
+if (registrationForm instanceof HTMLFormElement && registrationPhotoInputs.length && registrationPhotoStatus) {
+  let submitAttempted = false;
+
+  const getValidationMessage = (field) => {
+    if (field.validity.valueMissing) {
+      if (field.name === "name") return "Zadaj meno a priezvisko.";
+      if (field.name === "email") return "Zadaj e-mailovú adresu.";
+      if (field.name === "phone") return "Zadaj telefónne číslo.";
+      if (field.name === "event") return "Vyber akciu.";
+      if (field.name === "vehicle") return "Doplň informácie o svojom aute.";
+      if (field.type === "file") return "Vyber aspoň jednu fotografiu auta.";
+    }
+
+    if (field.name === "email" && (field.validity.typeMismatch || field.validity.patternMismatch)) {
+      return "E-mail nemá správny tvar. Skontroluj zavináč a doménu.";
+    }
+
+    if (field.name === "phone" && (field.validity.patternMismatch || field.validity.tooShort)) {
+      return "Telefónne číslo musí obsahovať presne 9 číslic.";
+    }
+
+    return field.validity.valid ? "" : "Skontroluj zadaný údaj.";
+  };
+
+  const updateValidationMessage = (field) => {
+    const error = field.parentElement?.querySelector("[data-validation-error]");
+    if (!error) return field.validity.valid;
+
+    const message = getValidationMessage(field);
+    error.textContent = message;
+    if (message) {
+      field.setAttribute("aria-invalid", "true");
+    } else {
+      field.removeAttribute("aria-invalid");
+    }
+    return !message;
+  };
+
+  registrationFields.forEach((field) => {
+    field.addEventListener("blur", () => {
+      field.dataset.touched = "true";
+      updateValidationMessage(field);
+    });
+
+    const validateIfNeeded = () => {
+      if (submitAttempted || field.dataset.touched === "true") updateValidationMessage(field);
+    };
+
+    field.addEventListener("input", validateIfNeeded);
+    field.addEventListener("change", validateIfNeeded);
+  });
+
   const updatePhotoStatus = () => {
-    const photoCount = registrationPhotoInput.files?.length ?? 0;
-    registrationPhotoInput.setCustomValidity(photoCount < 3 ? "Vyber aspoň 3 fotografie auta." : "");
+    const photoCount = Array.from(registrationPhotoInputs)
+      .filter((input) => input instanceof HTMLInputElement && input.files?.length)
+      .length;
     registrationPhotoStatus.textContent = photoCount
-      ? `Vybraté fotografie: ${photoCount}`
+      ? `Vybraté fotografie: ${photoCount} z 3`
       : "Zatiaľ nie sú vybraté žiadne fotografie.";
   };
 
-  registrationPhotoInput.addEventListener("change", updatePhotoStatus);
+  registrationPhotoInputs.forEach((input) => input.addEventListener("change", updatePhotoStatus));
   updatePhotoStatus();
 
   registrationForm.addEventListener("submit", (event) => {
     event.preventDefault();
     updatePhotoStatus();
+    submitAttempted = true;
 
-    if (!registrationForm.reportValidity()) return;
+    const invalidFields = Array.from(registrationFields).filter((field) => !updateValidationMessage(field));
+    if (invalidFields.length) {
+      invalidFields[0].focus();
+      return;
+    }
 
     const formData = new FormData(registrationForm);
-    const photoNames = Array.from(registrationPhotoInput.files ?? [], (file) => file.name);
+    const photoNames = Array.from(registrationPhotoInputs)
+      .filter((input) => input instanceof HTMLInputElement)
+      .flatMap((input) => Array.from(input.files ?? [], (file) => file.name));
     const message = [
       `Meno a priezvisko: ${formData.get("name")}`,
       `E-mail: ${formData.get("email")}`,

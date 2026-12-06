@@ -33,25 +33,41 @@
           <div class="registration-fields">
             <label class="registration-field">
               <span>Meno a priezvisko <b aria-hidden="true">*</b></span>
-              <input name="name" type="text" autocomplete="name" required>
+              <input data-validate name="name" type="text" autocomplete="name" aria-describedby="name-error" required>
+              <small class="registration-error" id="name-error" data-validation-error aria-live="polite"></small>
             </label>
             <label class="registration-field">
               <span>E-mail <b aria-hidden="true">*</b></span>
-              <input name="email" type="email" autocomplete="email" required>
+              <input data-validate name="email" type="email" autocomplete="email" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" aria-describedby="email-error" required>
+              <small class="registration-error" id="email-error" data-validation-error aria-live="polite"></small>
             </label>
             <label class="registration-field">
               <span>Telefónne číslo <b aria-hidden="true">*</b></span>
-              <input name="phone" type="tel" autocomplete="tel" placeholder="+421" required>
+              <input data-validate data-phone-number name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="9 číslic" pattern="[0-9]{9}" minlength="9" maxlength="9" aria-describedby="phone-error" required>
+              <small class="registration-error" id="phone-error" data-validation-error aria-live="polite"></small>
             </label>
             <label class="registration-field">
-              <span>Zraz <b aria-hidden="true">*</b></span>
-              <select name="event" required>
-                <option value="">Vyber zraz</option>
-                <option>Jarný zraz Petrolheadi — 17. 4. 2027</option>
-                <option>Domaša Car Meet — 22. 5. 2027</option>
-                <option>Letný zraz Východ — 10. 7. 2027</option>
-                <option>Jesenný zraz Petrolheadi — 18. 9. 2027</option>
+              <span>Akcia <b aria-hidden="true">*</b></span>
+              <select data-validate name="event" aria-describedby="event-error" required>
+                <option value="">Vyber akciu</option>
+                <optgroup label="Zrazy">
+                  <option>Jarný zraz Petrolheadi — 17. 4. 2027</option>
+                  <option>Domaša Car Meet — 22. 5. 2027</option>
+                  <option>Letný zraz Východ — 10. 7. 2027</option>
+                  <option>Jesenný zraz Petrolheadi — 18. 9. 2027</option>
+                </optgroup>
+                <optgroup label="Charita">
+                  <option>Kilometre pre labky — 24. 4. 2027</option>
+                  <option>Charitatívny deň na Domaši — 5. 6. 2027</option>
+                  <option>Zraz pre dobrú vec — 14. 8. 2027</option>
+                </optgroup>
+                <optgroup label="Jazdy">
+                  <option>Otváracia jazda sezóny — 10. 4. 2027</option>
+                  <option>Večerná jazda na Domašu — 17. 7. 2027</option>
+                  <option>Jesenná panoramatická jazda — 9. 10. 2027</option>
+                </optgroup>
               </select>
+              <small class="registration-error" id="event-error" data-validation-error aria-live="polite"></small>
             </label>
           </div>
         </fieldset>
@@ -60,21 +76,34 @@
           <legend><span>2</span> Informácie o vozidle</legend>
           <label class="registration-field">
             <span>Napíš nám niečo o svojom aute <b aria-hidden="true">*</b></span>
-            <textarea name="vehicle" rows="5" placeholder="Značka, model, rok výroby, úpravy..." required></textarea>
+            <textarea data-validate name="vehicle" rows="5" placeholder="Značka, model, rok výroby, úpravy..." aria-describedby="vehicle-error" required></textarea>
+            <small class="registration-error" id="vehicle-error" data-validation-error aria-live="polite"></small>
           </label>
         </fieldset>
 
         <fieldset class="registration-fieldset registration-photos">
           <legend><span>3</span> Fotografie auta</legend>
-          <label class="registration-field">
-            <span>Vyber aspoň 3 fotografie auta <b aria-hidden="true">*</b></span>
-            <input data-registration-photos name="photos" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple required>
-          </label>
-          <p class="registration-help">Podporované formáty: JPG a PNG. Fotografie prilož v e-mailovom klientovi po otvorení správy.</p>
+          <p class="registration-help">Nahraj aspoň jednu fotku. Ďalšie dve polia sú nepovinné. Podporované formáty: JPG a PNG.</p>
+          <div class="registration-photo-slots">
+            <label class="registration-photo-slot">
+              <span>Fotografia 1 <b aria-hidden="true">*</b></span>
+              <input data-validate data-registration-photo name="photo-1" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" aria-describedby="photo-1-error" required>
+              <small class="registration-error" id="photo-1-error" data-validation-error aria-live="polite"></small>
+            </label>
+            <label class="registration-photo-slot">
+              <span>Fotografia 2 <small>Nepovinná</small></span>
+              <input data-validate data-registration-photo name="photo-2" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" aria-describedby="photo-2-error">
+              <small class="registration-error" id="photo-2-error" data-validation-error aria-live="polite"></small>
+            </label>
+            <label class="registration-photo-slot">
+              <span>Fotografia 3 <small>Nepovinná</small></span>
+              <input data-validate data-registration-photo name="photo-3" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" aria-describedby="photo-3-error">
+              <small class="registration-error" id="photo-3-error" data-validation-error aria-live="polite"></small>
+            </label>
+          </div>
           <p class="registration-photo-status" data-registration-photo-status aria-live="polite">Zatiaľ nie sú vybraté žiadne fotografie.</p>
         </fieldset>
 
-        <p class="registration-note">Po odoslaní formulára sa otvorí e-mailová správa s vyplnenými údajmi. Skontroluj ju, prilož vybrané fotografie a odošli.</p>
         <button class="button button-light registration-submit" type="submit">Odoslať registráciu <span aria-hidden="true">↗</span></button>
       </form>
     </section>
