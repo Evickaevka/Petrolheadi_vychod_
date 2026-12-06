@@ -24,8 +24,9 @@ body {
   line-height: 1.45;
 }
 
-body.calendar-page {
-  background-color: var(--muted-paper);
+body.subpage {
+  color: var(--paper);
+  background-color: var(--ink);
 }
 
 a {
@@ -501,6 +502,10 @@ a {
   font-size: 1.05rem;
 }
 
+body.subpage .page-intro {
+  color: #d0d0d0;
+}
+
 .page-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -509,6 +514,7 @@ a {
 
 .content-card {
   overflow: hidden;
+  color: var(--ink);
   background: var(--muted-paper);
 }
 
@@ -605,6 +611,7 @@ a {
   padding: 1.35rem;
   border: 1px solid #e2e2e2;
   border-top: 4px solid var(--red);
+  color: var(--ink);
   background: linear-gradient(145deg, #fff, #f3f3f3);
   box-shadow: 0 0.5rem 1.5rem rgba(16, 16, 16, 0.07);
   transition: transform 160ms ease, box-shadow 160ms ease;
@@ -679,6 +686,7 @@ a {
 .registration-note {
   padding: 1.25rem;
   border-left: 4px solid var(--yellow);
+  color: var(--ink);
   background: var(--muted-paper);
 }
 
@@ -707,6 +715,7 @@ a {
   grid-column: 1 / -1;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   overflow: hidden;
+  color: var(--ink);
   background: var(--muted-paper);
 }
 
@@ -762,6 +771,7 @@ a {
   gap: 0.8rem;
   padding: 1.4rem;
   border-top: 4px solid var(--red);
+  color: var(--ink);
   background: var(--muted-paper);
 }
 
@@ -771,6 +781,7 @@ a {
 
 .charity-history-card {
   overflow: hidden;
+  color: var(--ink);
   background: var(--muted-paper);
 }
 
