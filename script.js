@@ -112,6 +112,7 @@ if (galleryLightbox instanceof HTMLDialogElement && lightboxImage instanceof HTM
 const registrationForm = document.querySelector("#car-registration-form");
 const registrationPhotoInputs = document.querySelectorAll("[data-registration-photo]");
 const registrationPhotoStatus = document.querySelector("[data-registration-photo-status]");
+const registrationConfirmation = document.querySelector("[data-registration-confirmation]");
 const phoneNumberInput = document.querySelector("[data-phone-number]");
 const registrationFields = registrationForm?.querySelectorAll("[data-validate]") ?? [];
 
@@ -210,6 +211,10 @@ if (registrationForm instanceof HTMLFormElement && registrationPhotoInputs.lengt
     ].join("\n");
     const subject = encodeURIComponent(`Registrácia na zraz: ${formData.get("event")}`);
     const body = encodeURIComponent(message);
+
+    if (registrationConfirmation instanceof HTMLElement) {
+      registrationConfirmation.hidden = false;
+    }
 
     window.location.href = `mailto:petrolheadivychod@gmail.com?subject=${subject}&body=${body}`;
   });

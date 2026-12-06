@@ -1076,6 +1076,20 @@ body.subpage .page-intro {
   background: #c91d31;
 }
 
+.registration-confirmation {
+  margin: 0;
+  padding: 1rem 1.2rem;
+  border: 1px solid #36b86b;
+  color: #eafff0;
+  background: #176b3b;
+  font-weight: 700;
+  text-align: center;
+}
+
+.registration-confirmation[hidden] {
+  display: none;
+}
+
 .charity-section {
   margin-top: 3rem;
 }
