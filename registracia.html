@@ -25,19 +25,58 @@
     <section class="page-banner" aria-labelledby="page-title">
       <p class="eyebrow">PRIDAJ SA K STRETNUTIU</p><h1 id="page-title">Registrácia</h1>
     </section>
-    <section class="page-content">
-      <p class="page-intro">Chceš prísť na akciu so svojím autom? Napíš nám e-mailom a uveď svoje meno, názov akcie, kontaktný údaj a základné informácie o aute.</p>
-      <div class="page-grid">
-        <article class="content-card">
-          <img src="img/Registracia.jpg" alt="Registrácia vozidiel na automobilovú akciu">
-          <div class="content-card-copy"><h2>Ako sa prihlásiť</h2><p>Registráciu a podmienky účasti si, prosím, over pre konkrétnu akciu. Aktuálne informácie zverejňujeme na našom Instagrame.</p></div>
-        </article>
-        <div class="registration-note">
-          <h2>Pošli nám e-mail</h2>
-          <p>Po kliknutí sa otvorí tvoj e-mailový klient. Registrácia bude odoslaná až po tvojom potvrdení odoslania správy.</p>
-          <a class="button button-dark" href="mailto:petrolheadivychod@gmail.com?subject=Registr%C3%A1cia%20na%20akciu&body=Meno%3A%0AAkcia%3A%0AKontakt%3A%0AAuto%3A">Napísať registráciu <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
+    <section class="page-content registration-page">
+      <p class="page-intro">Vyplň údaje o sebe a svojom aute a vyber zraz, na ktorý sa chceš prihlásiť. Polia označené hviezdičkou sú povinné.</p>
+      <form class="registration-form" id="car-registration-form" novalidate>
+        <fieldset class="registration-fieldset">
+          <legend><span>1</span> Osobné údaje</legend>
+          <div class="registration-fields">
+            <label class="registration-field">
+              <span>Meno a priezvisko <b aria-hidden="true">*</b></span>
+              <input name="name" type="text" autocomplete="name" required>
+            </label>
+            <label class="registration-field">
+              <span>E-mail <b aria-hidden="true">*</b></span>
+              <input name="email" type="email" autocomplete="email" required>
+            </label>
+            <label class="registration-field">
+              <span>Telefónne číslo <b aria-hidden="true">*</b></span>
+              <input name="phone" type="tel" autocomplete="tel" placeholder="+421" required>
+            </label>
+            <label class="registration-field">
+              <span>Zraz <b aria-hidden="true">*</b></span>
+              <select name="event" required>
+                <option value="">Vyber zraz</option>
+                <option>Jarný zraz Petrolheadi — 17. 4. 2027</option>
+                <option>Domaša Car Meet — 22. 5. 2027</option>
+                <option>Letný zraz Východ — 10. 7. 2027</option>
+                <option>Jesenný zraz Petrolheadi — 18. 9. 2027</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="registration-fieldset">
+          <legend><span>2</span> Informácie o vozidle</legend>
+          <label class="registration-field">
+            <span>Napíš nám niečo o svojom aute <b aria-hidden="true">*</b></span>
+            <textarea name="vehicle" rows="5" placeholder="Značka, model, rok výroby, úpravy..." required></textarea>
+          </label>
+        </fieldset>
+
+        <fieldset class="registration-fieldset registration-photos">
+          <legend><span>3</span> Fotografie auta</legend>
+          <label class="registration-field">
+            <span>Vyber aspoň 3 fotografie auta <b aria-hidden="true">*</b></span>
+            <input data-registration-photos name="photos" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple required>
+          </label>
+          <p class="registration-help">Podporované formáty: JPG a PNG. Fotografie prilož v e-mailovom klientovi po otvorení správy.</p>
+          <p class="registration-photo-status" data-registration-photo-status aria-live="polite">Zatiaľ nie sú vybraté žiadne fotografie.</p>
+        </fieldset>
+
+        <p class="registration-note">Po odoslaní formulára sa otvorí e-mailová správa s vyplnenými údajmi. Skontroluj ju, prilož vybrané fotografie a odošli.</p>
+        <button class="button button-light registration-submit" type="submit">Odoslať registráciu <span aria-hidden="true">↗</span></button>
+      </form>
     </section>
   </main>
   <footer class="site-footer">

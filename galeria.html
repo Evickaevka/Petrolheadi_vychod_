@@ -27,20 +27,30 @@
     </section>
     <section class="page-content">
       <p class="page-intro">Spomienky na autá a stretnutia komunity Petrolheadi.</p>
-      <div class="gallery-grid">
-        <img src="img/1.jpg" alt="Auto na stretnutí Petrolheadi">
-        <img src="img/2.jpg" alt="Auto na stretnutí Petrolheadi">
-        <img src="img/3.jpg" alt="Auto na stretnutí Petrolheadi">
-        <img src="img/4.jpg" alt="Auto na stretnutí Petrolheadi">
-        <img src="img/5.jpg" alt="Auto na stretnutí Petrolheadi">
-        <img src="img/Z1.jpg" alt="Záber zo zrazu">
-        <img src="img/Z2.jpg" alt="Záber zo zrazu">
-        <img src="img/Z3.jpg" alt="Záber zo zrazu">
-        <img src="img/Z4.jpg" alt="Záber zo zrazu">
-        <img src="img/Carmeet.jpg" alt="Stretnutie Car Meet">
-        <img src="img/favorit.jpg" alt="Škoda Favorit">
-        <img src="img/fotogaleria.jpg" alt="Fotografia z automobilovej akcie">
+      <div class="gallery-filters" role="group" aria-label="Filtrovať fotografie podľa kategórie">
+        <button class="gallery-filter is-active" type="button" data-gallery-filter="vsetko" aria-pressed="true">Všetko</button>
+        <button class="gallery-filter" type="button" data-gallery-filter="zrazy" aria-pressed="false">Zrazy</button>
+        <button class="gallery-filter" type="button" data-gallery-filter="charita" aria-pressed="false">Charita</button>
+        <button class="gallery-filter" type="button" data-gallery-filter="auta" aria-pressed="false">Autá</button>
       </div>
+      <div class="gallery-grid">
+        <div class="gallery-item" data-gallery-category="zrazy"><button class="gallery-photo-button" type="button" aria-label="Zobraziť veľký obrázok: Záber zo zrazu"><img src="img/Z1.jpg" alt="Záber zo zrazu"></button></div>
+        <div class="gallery-item" data-gallery-category="zrazy"><button class="gallery-photo-button" type="button" aria-label="Zobraziť veľký obrázok: Záber zo zrazu"><img src="img/Z2.jpg" alt="Záber zo zrazu"></button></div>
+        <div class="gallery-item" data-gallery-category="zrazy"><button class="gallery-photo-button" type="button" aria-label="Zobraziť veľký obrázok: Záber zo zrazu"><img src="img/Z3.jpg" alt="Záber zo zrazu"></button></div>
+        <div class="gallery-item" data-gallery-category="zrazy"><button class="gallery-photo-button" type="button" aria-label="Zobraziť veľký obrázok: Záber zo zrazu"><img src="img/Z4.jpg" alt="Záber zo zrazu"></button></div>
+        <div class="gallery-item" data-gallery-category="auta"><button class="gallery-photo-button" type="button" aria-label="Zobraziť veľký obrázok: Auto na stretnutí Petrolheadi"><img src="img/1.jpg" alt="Auto na stretnutí Petrolheadi"></button></div>
+        <div class="gallery-item" data-gallery-category="auta"><button class="gallery-photo-button" type="button" aria-label="Zobraziť veľký obrázok: Auto na stretnutí Petrolheadi"><img src="img/2.jpg" alt="Auto na stretnutí Petrolheadi"></button></div>
+        <div class="gallery-item" data-gallery-category="auta"><button class="gallery-photo-button" type="button" aria-label="Zobraziť veľký obrázok: Auto na stretnutí Petrolheadi"><img src="img/3.jpg" alt="Auto na stretnutí Petrolheadi"></button></div>
+        <div class="gallery-item" data-gallery-category="auta"><button class="gallery-photo-button" type="button" aria-label="Zobraziť veľký obrázok: Auto na stretnutí Petrolheadi"><img src="img/4.jpg" alt="Auto na stretnutí Petrolheadi"></button></div>
+        <div class="gallery-item" data-gallery-category="charita"><button class="gallery-photo-button" type="button" aria-label="Zobraziť veľký obrázok: Charitatívna akcia Petrolheadi"><img src="img/CH1.jpg" alt="Charitatívna akcia Petrolheadi"></button></div>
+      </div>
+      <dialog class="gallery-lightbox" aria-label="Zväčšená fotografia">
+        <button class="lightbox-close" type="button" aria-label="Zavrieť fotografiu">×</button>
+        <button class="lightbox-previous" type="button" aria-label="Predchádzajúca fotografia">‹</button>
+        <img class="lightbox-image" alt="">
+        <button class="lightbox-next" type="button" aria-label="Nasledujúca fotografia">›</button>
+        <p class="lightbox-counter" aria-live="polite"></p>
+      </dialog>
     </section>
   </main>
   <footer class="site-footer">
