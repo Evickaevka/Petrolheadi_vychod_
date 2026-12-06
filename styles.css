@@ -366,19 +366,24 @@ a {
 
 .meet-thanks {
   display: grid;
+  min-width: 0;
   justify-items: center;
+  gap: 0.35rem;
   color: var(--yellow);
-  font-size: 1.2rem;
+  font-size: clamp(0.9rem, 1.5vw, 1.2rem);
   font-weight: 900;
+  text-align: center;
   text-transform: uppercase;
 }
 
 .meet-thanks p {
   margin: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .thanks-heart {
-  font-size: 3.4rem;
+  font-size: 2rem;
   line-height: 1;
 }
 
@@ -1540,13 +1545,6 @@ body.subpage .page-intro {
     grid-template-columns: 1fr;
     gap: 1rem;
     padding: 1rem;
-  }
-
-  .meet-thanks {
-    grid-template-columns: auto auto;
-    justify-content: center;
-    align-items: center;
-    gap: 0.7rem;
   }
 
   .thanks-heart {
