@@ -205,17 +205,24 @@ if (registrationForm instanceof HTMLFormElement && registrationPhotoInputs.lengt
       `Meno a priezvisko: ${formData.get("name")}`,
       `E-mail: ${formData.get("email")}`,
       `Telefón: ${formData.get("phone")}`,
-      `Zraz: ${formData.get("event")}`,
+      `Akcia: ${formData.get("event")}`,
       `Informácie o vozidle: ${formData.get("vehicle")}`,
-      `Vybraté fotografie (prilož ich k e-mailu): ${photoNames.join(", ")}`,
+      `Fotografie auta (prilož ich k správe): ${photoNames.join(", ")}`,
     ].join("\n");
-    const subject = encodeURIComponent(`Registrácia na zraz: ${formData.get("event")}`);
+    const subject = encodeURIComponent(`Registrácia na akciu: ${formData.get("event")}`);
     const body = encodeURIComponent(message);
 
-    if (registrationConfirmation instanceof HTMLElement) {
-      registrationConfirmation.hidden = false;
-    }
-
+    if (registrationConfirmation instanceof HTMLDialogElement) registrationConfirmation.showModal();
     window.location.href = `mailto:petrolheadivychod@gmail.com?subject=${subject}&body=${body}`;
+  });
+}
+
+if (registrationConfirmation instanceof HTMLDialogElement) {
+  document.querySelector("[data-registration-dialog-close]")?.addEventListener("click", () => {
+    registrationConfirmation.close();
+  });
+
+  registrationConfirmation.addEventListener("click", (event) => {
+    if (event.target === registrationConfirmation) registrationConfirmation.close();
   });
 }

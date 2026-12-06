@@ -105,12 +105,15 @@
         </fieldset>
 
         <button class="button button-light registration-submit" type="submit">Odoslať registráciu <span aria-hidden="true">↗</span></button>
-        <p class="registration-confirmation" data-registration-confirmation role="status" hidden>
-          Registrácia je pripravená. V e-mailovej aplikácii ešte potvrď jej odoslanie.
-        </p>
       </form>
     </section>
   </main>
+  <dialog class="registration-dialog" data-registration-confirmation aria-labelledby="registration-dialog-title" aria-describedby="registration-dialog-message">
+    <p class="eyebrow eyebrow-red">REGISTRÁCIA</p>
+    <h2 id="registration-dialog-title">E-mailová správa je pripravená</h2>
+    <p id="registration-dialog-message">Skontroluj údaje, prilož vybrané fotografie a potvrď odoslanie vo svojej e-mailovej aplikácii.</p>
+    <button class="button button-light" data-registration-dialog-close type="button">Rozumiem</button>
+  </dialog>
   <footer class="site-footer">
     <a class="footer-brand" href="index.html">PETROLHEADI</a><a href="mailto:petrolheadivychod@gmail.com">petrolheadivychod@gmail.com</a><a href="tel:+421950464618">Tel. č.: 0950 464 618</a><a href="https://www.instagram.com/petrolheadi_vychod/" target="_blank" rel="noreferrer">Instagram <span aria-hidden="true">↗</span></a>
   </footer>

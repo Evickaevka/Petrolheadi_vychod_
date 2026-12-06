@@ -1076,18 +1076,32 @@ body.subpage .page-intro {
   background: #c91d31;
 }
 
-.registration-confirmation {
-  margin: 0;
-  padding: 1rem 1.2rem;
-  border: 1px solid #36b86b;
-  color: #eafff0;
-  background: #176b3b;
-  font-weight: 700;
-  text-align: center;
+.registration-dialog {
+  width: min(32rem, calc(100% - 2rem));
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  border: 1px solid #777;
+  color: var(--paper);
+  background: #303030;
 }
 
-.registration-confirmation[hidden] {
-  display: none;
+.registration-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.78);
+}
+
+.registration-dialog h2 {
+  margin: 0 0 0.8rem;
+  font-size: clamp(1.4rem, 4vw, 1.8rem);
+  text-transform: uppercase;
+}
+
+.registration-dialog > p:not(.eyebrow) {
+  margin: 0 0 1.4rem;
+  color: #ddd;
+}
+
+.registration-dialog .button {
+  border: 0;
+  cursor: pointer;
 }
 
 .charity-section {
